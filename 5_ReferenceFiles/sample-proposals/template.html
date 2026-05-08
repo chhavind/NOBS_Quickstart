@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement Proposal — {{client_name}}</title>
+<style>
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #1a1a1a;
+    background: #fafafa;
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 24px;
+    line-height: 1.55;
+  }
+  h1 { font-size: 28px; margin-bottom: 8px; color: #0a0a0a; }
+  h2 { font-size: 18px; margin-top: 28px; color: #0a0a0a; border-bottom: 1px solid #e0e0e0; padding-bottom: 4px; }
+  .header { margin-bottom: 32px; padding-bottom: 16px; border-bottom: 2px solid #c8202c; }
+  .meta { color: #666; font-size: 14px; }
+  .services-block, .pricing-block { background: #fff; padding: 16px 20px; border-radius: 6px; margin: 12px 0; border: 1px solid #e8e8e8; }
+  .footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e0e0e0; color: #666; font-size: 13px; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Engagement Proposal</h1>
+  <div class="meta">For: {{client_name}}</div>
+  <div class="meta">From: no BS — Moving Asia from your strategy deck to your P&amp;L</div>
+</div>
+
+<h2>Engagement Summary</h2>
+<p>Thank you for the conversation. This proposal outlines a fractional sales engagement designed for {{client_name}}, focused on operator-led execution rather than advisory deliverables.</p>
+
+<h2>Scope of Services</h2>
+<div class="services-block">
+  {{services}}
+</div>
+
+<h2>Pricing</h2>
+<div class="pricing-block">
+  {{pricing}}
+</div>
+
+<h2>Cadence &amp; Working Model</h2>
+<p>Weekly pipeline reviews. Live deal coaching. Founder-paired discovery calls. Asynchronous slack throughout the week. Operator-led, not advisor-led.</p>
+
+<h2>Why no BS</h2>
+<ul>
+  <li>Embedded operator model — we sit in your pipeline review, not adjacent to it.</li>
+  <li>APAC pattern recognition across HRTech, GenAI, Fintech, Martech.</li>
+  <li>Proof lives in the work, not in the deck.</li>
+</ul>
+
+<h2>Next Steps</h2>
+<p>If this scope and structure look right, please confirm and we will share the engagement letter. If anything needs adjustment, reply with the changes — pricing and cadence are negotiable; operator-led delivery is not.</p>
+
+<div class="footer">
+  Contact: {{contact}}<br>
+  no BS · 1 Raffles Place #34-04, Singapore 048616 · https://www.nobs.asia
+</div>
+
+</body>
+</html>

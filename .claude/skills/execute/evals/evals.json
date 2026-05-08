@@ -1,0 +1,58 @@
+{
+  "skill_name": "execute",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/execute .agents/plans/4b_quick_tasks/revenue-model-v1.md",
+      "expected_output": "Step-by-step execution of the plan file, building code and outputs",
+      "files": [],
+      "expectations": [
+        "The agent reads the specified plan file",
+        "The agent executes tasks in order from the plan",
+        "The agent writes output files (code, xlsx, etc.)",
+        "The agent does NOT enter planning mode or ask design questions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run the plan — build the dashboard from the approved tasks",
+      "expected_output": "Execution of the approved plan, producing deliverables",
+      "files": [],
+      "expectations": [
+        "The agent looks for an approved plan in .agents/plans/",
+        "The agent builds rather than plans",
+        "The agent produces output files in Output/ directory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Let me try prototyping the revenue calc before we commit to the full plan",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger prototype instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User says 'try' and 'prototyping' — exploratory intent",
+        "NEGATIVE: Should trigger prototype, not execute"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Create a quick plan for adding the YoY growth column to the output sheet",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger create-quick-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants to CREATE a plan, not execute one",
+        "NEGATIVE: Should trigger create-quick-plan, not execute"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Grade my plan across the 4 evaluation buckets",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger evaluate-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants to evaluate, not execute",
+        "NEGATIVE: Should trigger evaluate-plan, not execute"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "skill_name": "evaluate-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grade my plan — check math/logic, architecture, ambiguity, and output completeness",
+      "expected_output": "A structured scorecard with RAG ratings across 4 buckets",
+      "files": [],
+      "expectations": [
+        "The output contains 4 evaluation buckets (Math/Logic, Architecture, Ambiguity, Output Completeness)",
+        "The output uses Red/Yellow/Green rating system",
+        "The output includes a project brief for user confirmation",
+        "The output produces a PASS/FAIL verdict"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is my plan ready for a PRD? Evaluate it",
+      "expected_output": "Formal plan evaluation with scorecard and PRD readiness assessment",
+      "files": [],
+      "expectations": [
+        "The output reads from .agents/plans/1_grilled/",
+        "The output generates sub-questions per bucket",
+        "The output saves report to .agents/plans/2_evaluated/"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Grill me on my dashboard plan — I want to think through the design",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger grill-me instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants interactive exploration, not formal scoring",
+        "NEGATIVE: Should trigger grill-me, not evaluate-plan"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check each task in the plan against scripts/contract.py and flag missing coverage",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger grill-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Asks for contract-level task scoring",
+        "NEGATIVE: Should trigger grill-plan, not evaluate-plan"
+      ]
+    }
+  ]
+}

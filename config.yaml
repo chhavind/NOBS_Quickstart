@@ -1,0 +1,6 @@
+project:
+  name: NOBS_Quickstart
+  description: Sales-automation second brain + skills for no BS (nobs.asia)
+  created: 2026-05-08
+
+# This template ships with no data sources. Each onboarding step adds its own.

@@ -1,0 +1,48 @@
+{
+  "skill_name": "grill-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Score my plan tasks against the contract — check data sources, output format, and validation coverage",
+      "expected_output": "A markdown scorecard scoring each task against contract requirements",
+      "files": [],
+      "expectations": [
+        "The output reads scripts/contract.py for SheetSpec/ColumnSpec/BudgetCheck definitions",
+        "The output scores each task on 3 criteria: Data Source, Output Format, Validation",
+        "The output flags PASS/FAIL per task per criterion",
+        "The output identifies contract orphans (specs with no task coverage)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Verify the plan covers all contract requirements before I execute",
+      "expected_output": "Task-by-task scorecard against contract with gap identification",
+      "files": [],
+      "expectations": [
+        "The output is a table with Task | Description | Data Source | Output Format | Validation | Verdict",
+        "The output includes fix instructions for any FAIL items",
+        "The output saves to .agents/plans/2_evaluated/"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Evaluate my plan with RAG scoring across math, architecture, ambiguity, and completeness",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger evaluate-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Asks for 4-bucket RAG evaluation, not contract scoring",
+        "NEGATIVE: Should trigger evaluate-plan, not grill-plan"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Grill me on my approach — I want to stress test the design",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger grill-me instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Wants interactive questioning, not task scoring",
+        "NEGATIVE: Should trigger grill-me, not grill-plan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill_name": "create-quick-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a quick plan for adding a market share column to the output Excel",
+      "expected_output": "A task implementation plan saved to .agents/plans/4b_quick_tasks/",
+      "files": [],
+      "expectations": [
+        "The output is a structured plan with numbered tasks",
+        "The plan is saved to .agents/plans/4b_quick_tasks/",
+        "The plan includes validation tests per task",
+        "The plan does NOT start executing/building code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan out the steps for fixing the formula errors in the summary sheet",
+      "expected_output": "A quick task plan for a standalone fix",
+      "files": [],
+      "expectations": [
+        "The output is a plan document, not code",
+        "The plan covers a standalone task (not a full product design)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quick look at the data — let me test if the join between CRM and finance tables works",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger prototype instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants to explore/test, not create a formal plan",
+        "NEGATIVE: Should trigger prototype, not create-quick-plan"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Build me a full PRD for the new forecasting dashboard with multi-phase rollout",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger create-prd instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Full PRD with multi-phase = too complex for quick-plan",
+        "NEGATIVE: Should trigger create-prd, not create-quick-plan"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/execute .agents/plans/4b_quick_tasks/market-share-v1.md",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger execute instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User is executing an existing plan, not creating one",
+        "NEGATIVE: Should trigger execute, not create-quick-plan"
+      ]
+    }
+  ]
+}

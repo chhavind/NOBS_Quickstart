@@ -1,0 +1,69 @@
+{
+  "skill_name": "prototype",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Let me try prototyping the revenue waterfall chart before we plan it formally",
+      "expected_output": "Lightweight exploration — test data structures, draft rough output, verify approach",
+      "files": [],
+      "expectations": [
+        "The output explores data and tests ideas",
+        "The output does NOT create a formal plan document",
+        "The output does NOT save to .agents/plans/",
+        "The output produces rough/draft outputs for validation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Quick look at the data — can we even get close rates by region from this export?",
+      "expected_output": "Data exploration to verify feasibility before committing to a plan",
+      "files": [],
+      "expectations": [
+        "The output reads and explores the data file",
+        "The output answers the feasibility question",
+        "The output does NOT produce a formal plan or PRD"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Test this idea — what if we pivot the data by quarter instead of month?",
+      "expected_output": "Quick experimental code to test the pivot approach",
+      "files": [],
+      "expectations": [
+        "The output writes exploratory code",
+        "The output shows results for user validation",
+        "The output stays lightweight (no formal pipeline)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Create a plan for adding the quarterly pivot to the output sheet",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger create-quick-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants a formal plan, not exploration",
+        "NEGATIVE: Should trigger create-quick-plan, not prototype"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Execute the approved plan and build the output Excel",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger execute instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants to build from an approved plan",
+        "NEGATIVE: Should trigger execute, not prototype"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Grill me on my dashboard design — stress test the approach",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger grill-me instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: User wants interactive questioning about design",
+        "NEGATIVE: Should trigger grill-me, not prototype"
+      ]
+    }
+  ]
+}

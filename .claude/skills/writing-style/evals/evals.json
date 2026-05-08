@@ -1,0 +1,68 @@
+{
+  "skill_name": "writing-style",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rewrite this paragraph to be more concise and professional",
+      "expected_output": "A rewritten version of the user's paragraph with improved tone and brevity",
+      "files": [],
+      "expectations": [
+        "The output is a rewritten version of the input text",
+        "The output applies a consistent writing style (not raw bullet formatting)",
+        "The output does NOT produce slide-ready bullets with bold lead-in labels"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Edit this email draft — make it tighter and more direct",
+      "expected_output": "An edited email with improved clarity and directness",
+      "files": [],
+      "expectations": [
+        "The output is an edited email, not a bulleted summary",
+        "The output preserves the email format (greeting, body, sign-off)",
+        "The writing style is adapted to email context"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Summarize this meeting transcript into key points",
+      "expected_output": "A styled summary of the transcript",
+      "files": [],
+      "expectations": [
+        "The output is a narrative summary or key points list",
+        "The output applies the user's personal writing style",
+        "The output does NOT produce a Slack message or voice-note formatted output"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here are my rough notes from the APAC sales call — revenue up 12%, pipeline soft in ANZ, Singapore exceeding target. Format these for the leadership deck",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger business-analysis-bullets instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: This prompt contains business metrics and 'deck' keyword",
+        "NEGATIVE: Should trigger business-analysis-bullets, not writing-style"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Turn this voice note into a Slack message: hey so I was thinking about the Q3 targets and I think we need to revisit the ANZ numbers because...",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger voice-note instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: This prompt explicitly says 'voice note' and 'Slack message'",
+        "NEGATIVE: Should trigger voice-note, not writing-style"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write me a LinkedIn post about AI adoption in enterprise",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger writing-linkedin-posts instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: This prompt explicitly mentions 'LinkedIn post'",
+        "NEGATIVE: Should trigger writing-linkedin-posts, not writing-style"
+      ]
+    }
+  ]
+}

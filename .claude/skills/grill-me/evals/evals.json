@@ -1,0 +1,58 @@
+{
+  "skill_name": "grill-me",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Grill me on my plan to build a revenue dashboard from the CRM export",
+      "expected_output": "An interactive interview session asking probing questions about the plan",
+      "files": [],
+      "expectations": [
+        "The output asks probing questions, not scores or ratings",
+        "The output stays in plan mode (no code execution)",
+        "The output explores decision branches (data sources, output format, edge cases)",
+        "The output does NOT produce a RAG scorecard or formal evaluation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Stress test my design — I want to build a forecast model that compares plan vs actual by region",
+      "expected_output": "Relentless questioning about the design's assumptions and gaps",
+      "files": [],
+      "expectations": [
+        "The output interviews the user about assumptions",
+        "The output does NOT score the plan with Red/Yellow/Green ratings",
+        "The output does NOT check tasks against a contract"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want to poke holes in my approach before I formalize it",
+      "expected_output": "Interactive grilling session exploring weaknesses",
+      "files": [],
+      "expectations": [
+        "The output is conversational and exploratory",
+        "The output does NOT produce a formal scorecard"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Evaluate my plan — score it across math/logic, architecture, ambiguity, and output completeness",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger evaluate-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Explicitly asks for scoring across 4 buckets",
+        "NEGATIVE: Should trigger evaluate-plan, not grill-me"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Score each task in my plan against the contract and flag gaps",
+      "expected_output": "SHOULD NOT TRIGGER — this should trigger grill-plan instead",
+      "files": [],
+      "expectations": [
+        "NEGATIVE: Asks for task-level scoring against contract",
+        "NEGATIVE: Should trigger grill-plan, not grill-me"
+      ]
+    }
+  ]
+}

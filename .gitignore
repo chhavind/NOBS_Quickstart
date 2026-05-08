@@ -1,0 +1,7 @@
+6_ClientBrains/*/
+!6_ClientBrains/_template/
+5_ReferenceFiles/lead-lists/
+.env
+.claude/settings.local.json
+Output/
+*.local.md
